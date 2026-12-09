@@ -34,7 +34,7 @@
     "typescript": "^5.9.3"
   },
   "author": "chalakorn49265",
-  "ckBesets": {
+  "ckWorkflow": {
     "todos": {
       "package": "@juicesharp/rpiv-todo",
       "version": "2.16.0",

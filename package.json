@@ -1,12 +1,19 @@
 {
-  "name": "ck-besets-workflow",
+  "name": "ck-workflow",
   "version": "0.1.0",
   "private": true,
-  "description": "ck BESET's workflow: a Herdr team, Todos, and desktop usage bars",
+  "description": "ck-workflow: a Herdr team, Todos, and desktop usage bars",
   "license": "MIT",
   "author": "chalakorn49265",
-  "ckBesets": {
-    "title": "ck BESET's workflow",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": [
+      "./packages/herdr-team/extensions/herdr-team/index.ts",
+      "./packages/grok-usage/extensions/grok-usage/index.js"
+    ]
+  },
+  "ckWorkflow": {
+    "title": "ck-workflow",
     "packages": [
       "packages/herdr-team",
       "packages/grok-usage"

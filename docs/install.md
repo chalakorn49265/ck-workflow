@@ -15,15 +15,57 @@ scripts/install.sh --apply --todos-config
 
 ## Pi packages
 
-Run these yourself after reading the package sources:
+The root `package.json` is a private Pi git package. `pi.extensions` lists both entrypoints. The nested packages stay installable on their own. Git clone ships the helper files those entrypoints import, including `fetch.mjs` and the Herdr team modules. This repository does not publish to npm.
+
+Selective default, after `cd` into the clone or `$CK_WORKFLOW_DIR`:
 
 ```sh
-pi install ./packages/herdr-team
-pi install ./packages/grok-usage
+pi install "$PWD/packages/herdr-team"
+pi install "$PWD/packages/grok-usage"
+```
+
+Use one or both. Each command appends that source. It does not replace settings. Pi resolves the absolute path, then stores a path relative to the settings directory. `pi -e "$PWD/packages/herdr-team"` does not write settings. The worker window ships with the Herdr team package. Todos are not required for it.
+
+Unfiltered `pi install git:github.com/chalakorn49265/ck-workflow` enables both Pi extensions. It does not install Todos or the desktop mod. Do not describe that command as selective.
+
+To load one extension from the git source, append one of these objects to the existing `packages` array. A plain path includes that entrypoint only. A lone `+path` does not.
+
+```json
+{
+  "source": "git:github.com/chalakorn49265/ck-workflow",
+  "extensions": ["packages/herdr-team/extensions/herdr-team/index.ts"],
+  "skills": [],
+  "prompts": [],
+  "themes": []
+}
+```
+
+```json
+{
+  "source": "git:github.com/chalakorn49265/ck-workflow",
+  "extensions": ["packages/grok-usage/extensions/grok-usage/index.js"],
+  "skills": [],
+  "prompts": [],
+  "themes": []
+}
+```
+
+`pi config` toggles discovered resources in the existing array. Off writes `-packages/herdr-team/extensions/herdr-team/index.ts` or `-packages/grok-usage/extensions/grok-usage/index.js` and leaves the other extension. On writes a `+` force-include.
+
+Todos remain a separate opt-in:
+
+```sh
 pi install npm:@juicesharp/rpiv-todo@2.16.0
 ```
 
-`pi remove <source>` uninstalls a package entry. Removing a package does not delete the desktop mod.
+From that same directory, remove one entry with the same absolute path:
+
+```sh
+pi remove "$PWD/packages/herdr-team"
+pi remove "$PWD/packages/grok-usage"
+```
+
+Removing a package does not delete the desktop mod.
 
 ## Checks that do not use the network for billing
 
