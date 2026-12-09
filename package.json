@@ -1,0 +1,17 @@
+{
+  "name": "ck-besets-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ck BESET's workflow: a Herdr team, Todos, and desktop usage bars",
+  "license": "MIT",
+  "author": "chalakorn49265",
+  "ckBesets": {
+    "title": "ck BESET's workflow",
+    "packages": [
+      "packages/herdr-team",
+      "packages/grok-usage"
+    ],
+    "desktop": "desktop/model-usage",
+    "todos": "@juicesharp/rpiv-todo@2.16.0"
+  }
+}

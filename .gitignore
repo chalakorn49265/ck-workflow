@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.DS_Store
+*.tsbuildinfo
+dist/
+coverage/
+.npm/
+*.tgz
+.env
+.env.*
+auth.json
+*.pem
+*.key

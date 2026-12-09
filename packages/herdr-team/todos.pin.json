@@ -1,0 +1,11 @@
+{
+  "package": "@juicesharp/rpiv-todo",
+  "version": "2.16.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 juicesharp",
+  "repository": "https://github.com/juicesharp/rpiv-mono",
+  "directory": "packages/rpiv-todo",
+  "sampleConfig": {
+    "maxWidgetLines": 4
+  }
+}

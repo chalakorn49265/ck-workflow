@@ -1,0 +1,16 @@
+{
+  "roles": {
+    "worker-deepseek": {
+      "provider": "deepseek",
+      "modelId": "deepseek-flash",
+      "thinking": "medium"
+    },
+    "worker-grok": {
+      "provider": "xai",
+      "modelId": "grok-4.7",
+      "thinking": "xhigh"
+    }
+  },
+  "reviewerTools": ["read", "grep", "find", "ls"],
+  "even": true
+}

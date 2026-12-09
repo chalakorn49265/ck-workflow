@@ -1,0 +1,5 @@
+**/*.test.ts
+**/*.test.js
+**/*.test.mjs
+scripts/
+tsconfig.json
