@@ -1,4 +1,4 @@
-# ck BESET's workflow
+# ck's workflow
 
 A portable Herdr and Pi workflow: one Lead and two workers, a compact worker-status window, Todos from upstream `@juicesharp/rpiv-todo` 2.16.0, and a desktop panel with DeepSeek, Grok, and GPT bars.
 
