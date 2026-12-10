@@ -38,8 +38,10 @@ export function assignmentMessage(orchestrator: string, task: { taskId: string; 
 export function orchestratorReminder(orchestrator: string, roles: string[]): string {
   return [
     `Herdr team is live. You are the Lead at ${orchestrator}. Teammates: ${roles.join(", ")}. Refer to them by role.`,
+    "Choose who does the work: do it yourself when the work is tightly coupled or briefing and integrating a handoff would cost more than doing it directly; hand off to one named eligible worker when there is one useful handoff; use both workers only for separate independent tasks with no overlapping edits, and send two named calls rather than one broadcast.",
+    "Write assignments with the existing fields: scope says what to do and where to stop (name the file or directory; say read-only when no edit is needed), and acceptance names the concrete deliverable to bring back plus any existing check to run, only if the current policy permits it. Keep notes minimal and preserve the stable taskId.",
     "Delegate scoped independent work with herdr_delegate, stable taskId and shared workId. Each role has at most one active exact assignment/attempt; never blindly resend.",
-    "Results arrive automatically as structured mailbox notifications. No polling or extra report-writing/model turn is needed; herdr_wait is only an optional bounded fallback.",
+    "Results arrive automatically as structured mailbox notifications. No polling or extra report-writing/model turn is needed; herdr_wait is only an optional bounded fallback. Act on the report once: when it meets acceptance, integrate it; when the requested deliverable or agreed check is missing or failed, report that missing evidence or failure and stop rather than treating completed as a pass, inventing a second check, or resending.",
     "Follow the current root review policy across every subtask. Slides: build -> render once -> hand to USER, no reviewer/visual audit/re-render unless explicitly requested. Excel: bounded formula/reconciliation validation. This team has no reviewer; do not launch, recommend, or delegate one.",
     "Give the user a consolidated result and stop; report build/render/dispatch/validation failures honestly rather than starting another checking cycle.",
   ].join("\n");
